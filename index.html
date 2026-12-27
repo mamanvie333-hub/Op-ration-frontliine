@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101a18">
+  <title>OPÉRATION FRONTLINE — Jeu 2D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="Jeu d'action 2D">
+    <canvas id="game" aria-label="Champ de bataille"></canvas>
+
+    <header class="top-hud">
+      <div class="brand"><span class="brand-mark">✦</span><span>FRONTLINE <small>TACTICAL OPS</small></span></div>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">NIVEAU</span><strong id="level-value">01</strong></div>
+        <div class="stat"><span class="stat-label">ÉLIMINATIONS</span><strong id="kills-value">0</strong></div>
+        <div class="stat health-stat"><span class="stat-label">ARMURE</span><div class="health-track"><i id="health-fill"></i></div><strong id="health-value">100%</strong></div>
+      </div>
+      <div class="top-actions">
+        <button id="pause-btn" class="icon-btn" aria-label="Mettre en pause" title="Pause">Ⅱ</button>
+        <button id="fullscreen-btn" class="icon-btn" aria-label="Plein écran" title="Plein écran">⛶</button>
+      </div>
+    </header>
+
+    <aside class="radar-panel" aria-label="Radar">
+      <div class="radar-heading"><span>RADAR</span><span class="radar-live"><i></i> LIVE</span></div>
+      <canvas id="radar" width="180" height="180"></canvas>
+      <div class="radar-legend"><span><i class="legend-player"></i>VOUS</span><span><i class="legend-enemy"></i>ENNEMI</span></div>
+    </aside>
+
+    <div class="mission-toast" id="mission-toast">
+      <span class="toast-kicker">OBJECTIF</span>
+      <strong id="objective-text">ÉLIMINEZ LES HOSTILES</strong>
+      <span id="wave-text">VAGUE 01 · 05 HOSTILES</span>
+    </div>
+
+    <div class="aim-status" id="aim-status"><i></i><span>VISÉE AUTOMATIQUE</span><strong>ACTIVE</strong></div>
+    <div class="crosshair" id="crosshair"><span></span></div>
+
+    <section class="touch-controls" aria-label="Commandes tactiles">
+      <div class="joystick-zone">
+        <div id="joystick" class="joystick" aria-label="Joystick de déplacement">
+          <div class="joystick-ring"></div>
+          <div id="stick-knob" class="stick-knob"></div>
+        </div>
+        <span class="control-caption">DÉPLACEMENT</span>
+      </div>
+      <div class="fire-zone">
+        <button id="fire-btn" class="fire-btn" aria-label="Maintenir pour tirer avec visée automatique"><span class="fire-icon">✹</span><span>TIRER</span></button>
+      </div>
+    </section>
+
+    <div class="desktop-hint" id="desktop-hint">ZQSD / WASD : BOUGER <b>·</b> VISÉE AUTO <b>·</b> CLIC / ESPACE : TIRER</div>
+
+    <section class="screen screen-start" id="start-screen">
+      <div class="screen-card">
+        <div class="eyebrow"><span></span> SIMULATION DE COMBAT · OFFLINE</div>
+        <h1>OPÉRATION<br><em>FRONTLINE</em></h1>
+        <p class="intro">Une zone hostile. Des vagues d'ennemis. Votre visée suit automatiquement les ennemis à portée.</p>
+        <div class="feature-row"><span>✦ MUNITIONS ILLIMITÉES</span><span>⌖ RADAR TACTIQUE</span><span>↗ DIFFICULTÉ CROISSANTE</span><span>⌖ VISÉE AUTOMATIQUE</span></div>
+        <button type="button" id="start-btn" class="primary-btn">DÉMARRER LA MISSION <b>→</b></button>
+        <p class="screen-note">Touchez le bouton pour commencer · Sans connexion · Mobile et ordinateur</p>
+      </div>
+    </section>
+
+    <section class="screen screen-overlay hidden" id="pause-screen">
+      <div class="screen-card compact-card">
+        <div class="eyebrow"><span></span> MISSION SUSPENDUE</div>
+        <h2>PAUSE</h2>
+        <p>Le champ de bataille est en attente.</p>
+        <button id="resume-btn" class="primary-btn">REPRENDRE <b>→</b></button>
+      </div>
+    </section>
+
+    <section class="screen screen-overlay hidden" id="gameover-screen">
+      <div class="screen-card compact-card">
+        <div class="eyebrow danger-eyebrow"><span></span> SIGNAL PERDU</div>
+        <h2>MISSION<br><em>ÉCHOUÉE</em></h2>
+        <p id="final-stats">Niveau atteint : 1 · Éliminations : 0</p>
+        <button type="button" id="restart-btn" class="primary-btn">RECOMMENCER <b>↻</b></button>
+      </div>
+    </section>
+
+    <div class="level-flash hidden" id="level-flash"><span>NIVEAU SUIVANT</span><strong id="level-flash-value">02</strong></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
